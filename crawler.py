@@ -26,7 +26,7 @@ from auswertung import bewerte, erkenne, ist_suchmeldung, paare_beschriftungen, 
 
 ORDNER = Path(__file__).resolve().parent
 PUBLISH = ORDNER / "_site"
-DATEN = PUBLISH / "daten" / "tiere.json"
+DATEN = ORDNER / "_daten" / "tiere.json"
 UEBERSICHT = PUBLISH / "index.html"
 KENNUNG = "TierheimCrawler/1.0 (privat, 1x taeglich)"
 PAUSE = 1.0            # Sekunden zwischen zwei Abrufen bei derselben Website
@@ -304,8 +304,8 @@ def erzeuge_uebersicht(daten, heime, nur_links, kriterien, heute):
 
 def main():
     if sys.stdout is None:   # Start über pythonw (täglicher Lauf): Protokoll statt Fenster
-        (ORDNER / "daten").mkdir(exist_ok=True)
-        sys.stdout = sys.stderr = open(ORDNER / "daten" / "protokoll.txt", "w", encoding="utf-8")
+        (DATEN).mkdir(exist_ok=True)
+        sys.stdout = sys.stderr = open(DATEN / "protokoll.txt", "w", encoding="utf-8")
     else:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="Vergabetiere österreichischer Tierheime suchen")
