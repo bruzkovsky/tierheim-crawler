@@ -25,9 +25,9 @@ from pathlib import Path
 from auswertung import bewerte, erkenne, ist_suchmeldung, paare_beschriftungen, text_zeilen, bild_kandidaten, links
 
 ORDNER = Path(__file__).resolve().parent
-PUBLISH = ORDNER / "publish"
+PUBLISH = ORDNER / "_site"
 DATEN = PUBLISH / "daten" / "tiere.json"
-UEBERSICHT = PUBLISH / "uebersicht.html"
+UEBERSICHT = PUBLISH / "index.html"
 KENNUNG = "TierheimCrawler/1.0 (privat, 1x taeglich)"
 PAUSE = 1.0            # Sekunden zwischen zwei Abrufen bei derselben Website
 DETAIL_TAGE = 3        # Detailseiten bekannter Tiere erst nach so vielen Tagen neu laden
