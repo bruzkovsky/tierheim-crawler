@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Tiere, die ein Zuhause suchen</title>
+<style>
+:root { --grund:#f5f6f3; --karte:#fff; --text:#1f2a24; --leise:#5d6b63; --linie:#d9dfd9; --akzent:#1f6b4a; --neu:#b3400e; color-scheme:light dark; }
+@media (prefers-color-scheme:dark) { :root { --grund:#151a17; --karte:#1e2521; --text:#e6ece8; --leise:#9daba3; --linie:#34403a; --akzent:#74c79f; --neu:#ff9a68; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--grund); color:var(--text); font:16px/1.5 "Segoe UI",system-ui,sans-serif; }
+main, header { max-width:1240px; margin:auto; padding:0 20px; }
+header { padding-top:28px; }
+h1 { margin:0; font-size:1.7rem; line-height:1.2; }
+.stand { color:var(--leise); margin:4px 0 18px; }
+.filter { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; padding:12px 0; border-block:1px solid var(--linie); margin-bottom:20px; }
+.filter input[type=search], .filter select { font:inherit; color:inherit; background:var(--karte); border:1px solid var(--linie); border-radius:6px; padding:7px 10px; }
+.filter input[type=search] { flex:1 1 200px; min-width:0; }
+.filter label { display:flex; gap:6px; align-items:center; }
+:focus-visible { outline:2px solid var(--akzent); outline-offset:2px; }
+#liste { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:18px; }
+.tier { background:var(--karte); border:1px solid var(--linie); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; }
+.tier.aus { opacity:.65; }
+.bild { aspect-ratio:4/3; background:var(--linie); display:grid; place-items:center; color:var(--leise); overflow:hidden; }
+.bild img { width:100%; height:100%; object-fit:cover; display:block; }
+.inhalt { padding:12px 14px 14px; display:flex; flex-direction:column; gap:7px; flex:1; }
+.kopf { display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+h2 { margin:0; font-size:1.15rem; line-height:1.25; overflow-wrap:anywhere; }
+h2 a { color:inherit; text-decoration:none; } h2 a:hover { text-decoration:underline; }
+.punkte { font-variant-numeric:tabular-nums; font-weight:600; color:var(--akzent); white-space:nowrap; }
+.neu { color:var(--neu); font-weight:600; }
+.fakten { font-size:.94rem; }
+.leise, .gruende { color:var(--leise); font-size:.87rem; }
+.kurz { font-size:.9rem; margin:0; }
+.gruende { list-style:none; margin:auto 0 0; padding:7px 0 0; border-top:1px solid var(--linie); }
+.leer { grid-column:1/-1; padding:40px 0; color:var(--leise); }
+#mehr { display:block; margin:22px auto; font:inherit; padding:9px 20px; border:1px solid var(--akzent); color:var(--akzent); background:none; border-radius:6px; cursor:pointer; }
+details { margin:34px 0; border-top:1px solid var(--linie); padding-top:14px; }
+summary { cursor:pointer; font-weight:600; }
+table { border-collapse:collapse; width:100%; margin-top:10px; font-size:.92rem; }
+td { padding:6px 10px 6px 0; border-bottom:1px solid var(--linie); vertical-align:top; }
+a { color:var(--akzent); }
+[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tiere, die ein Zuhause suchen</h1>
+  <p class="stand" id="stand"></p>
+</header>
+<main>
+  <div class="filter">
+    <input type="search" id="suche" placeholder="Name, Rasse, Stichwort" aria-label="Suchen">
+    <select id="art" aria-label="Tierart"><option value="">Alle Tierarten</option></select>
+    <select id="land" aria-label="Bundesland"><option value="">Alle Bundesländer</option></select>
+    <select id="heim" aria-label="Tierheim"><option value="">Alle Tierheime</option></select>
+    <label><input type="checkbox" id="nurneu"> Nur neue</label>
+    <label><input type="checkbox" id="alle"> Auch unpassende zeigen</label>
+  </div>
+  <p class="leise" id="anzahl" aria-live="polite"></p>
+  <div id="liste"></div>
+  <button id="mehr" type="button">Mehr anzeigen</button>
+  <details id="quellen">
+    <summary id="quellentitel"></summary>
+    <table><tbody id="status"></tbody></table>
+    <p>Diese Seiten kann der Crawler nicht auslesen, bitte selbst nachschauen:</p>
+    <ul id="links"></ul>
+  </details>
+  <p class="leise">Alter, Größe und Verträglichkeit sind automatisch aus den Texten erkannt und können falsch sein. Es gilt, was auf der Seite des Tierheims steht.</p>
+</main>
+<script>
+const D = /*DATEN*/null;
+const $ = id => document.getElementById(id);
+// Fremde Texte nur als Text einsetzen, nie als HTML
+const el = (tag, klasse, text) => { const e = document.createElement(tag); if (klasse) e.className = klasse; if (text != null) e.textContent = text; return e; };
+const verweis = (url, text) => { const a = el("a", "", text); if (/^https?:/.test(url)) a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; };
+const alter = a => a == null ? "Alter unbekannt" : a < 1 ? `ca. ${Math.max(1, Math.round(a * 12))} Monate` : a < 1.75 ? "ca. 1 Jahr" : `ca. ${Math.round(a)} Jahre`;
+const SEITE = 60;
+let grenze = SEITE;
+
+function karte(t) {
+  const k = el("article", "tier" + (t.passt ? "" : " aus"));
+  const b = el("div", "bild");
+  const ersatz = () => b.replaceChildren(el("span", "", "Kein Bild"));
+  if (/^https?:/.test(t.bild)) {
+    const i = el("img"); i.loading = "lazy"; i.alt = t.name; i.onerror = ersatz; i.src = t.bild; b.append(i);
+  } else ersatz();
+  const c = el("div", "inhalt"), kopf = el("div", "kopf"), h = el("h2");
+  h.append(verweis(t.url, t.name));
+  kopf.append(h, el("span", "punkte", t.punkte + " %"));
+  c.append(kopf);
+  const marken = [t.neu && "Neu", t.reserviert && "Reserviert / in Vermittlung", t.privat && "Privatvermittlung"].filter(Boolean);
+  if (marken.length) c.append(el("div", t.neu ? "neu" : "leise", marken.join(" · ")));
+  c.append(el("div", "fakten", [t.art, t.rasse, t.geschlecht, alter(t.alter), t.cm ? `${t.cm} cm` : t.cm_ca[0] ? `ca. ${t.cm_ca[0]} cm` : t.groesse].filter(Boolean).join(", ")));
+  const v = [["Kinder", t.kinder], ["Hunde", t.hunde], ["Katzen", t.katzen]].filter(x => x[1]).map(x => `${x[0]}: ${x[1]}`);
+  if (v.length) c.append(el("div", "fakten", v.join(" · ")));
+  c.append(el("div", "leise", `${t.heim}, ${t.land}` + (t.ort ? `. Aufenthalt: ${t.ort}` : "")));
+  if (t.kurz) c.append(el("p", "kurz", t.kurz));
+  if (t.gruende.length) {
+    const u = el("ul", "gruende"), z = { "+": "✓", "-": "✗", "~": "≈", "?": "?" };
+    t.gruende.forEach(g => u.append(el("li", "", `${z[g[0]]} ${g[1]}`)));
+    c.append(u);
+  }
+  k.append(b, c);
+  return k;
+}
+
+function zeige() {
+  const wort = $("suche").value.trim().toLowerCase();
+  const treffer = D.tiere.filter(t => ($("alle").checked || t.passt) && (!$("nurneu").checked || t.neu)
+    && (!$("art").value || t.art === $("art").value) && (!$("land").value || t.land === $("land").value)
+    && (!$("heim").value || t.heim === $("heim").value)
+    && (!wort || `${t.name} ${t.rasse} ${t.kurz} ${t.heim}`.toLowerCase().includes(wort)));
+  $("anzahl").textContent = `${treffer.length} ${treffer.length === 1 ? "Tier" : "Tiere"}, beste Treffer zuerst`;
+  $("liste").replaceChildren(...(treffer.length ? treffer.slice(0, grenze).map(karte)
+    : [el("p", "leer", "Kein Tier passt zu dieser Auswahl. Filter lockern oder kriterien.toml anpassen.")]));
+  $("mehr").hidden = treffer.length <= grenze;
+}
+
+const passend = D.tiere.filter(t => t.passt);
+$("stand").textContent = `Stand ${D.stand}: ${passend.length} von ${D.tiere.length} Tieren passen zu deinen Kriterien, ${passend.filter(t => t.neu).length} davon neu`;
+for (const [id, feld] of [["art", "art"], ["land", "land"], ["heim", "heim"]])
+  [...new Set(D.tiere.map(t => t[feld]))].sort((a, b) => a.localeCompare(b, "de")).forEach(w => $(id).append(new Option(w, w)));
+const defekt = D.status.filter(s => !s.ok).length;
+$("quellentitel").textContent = `${D.status.length} Tierheime durchsucht` + (defekt ? `, ${defekt} mit Problemen` : "");
+$("quellen").open = defekt > 0;
+D.status.forEach(s => {
+  const r = el("tr"), n = el("td"); n.append(verweis(s.url, s.name));
+  r.append(n, el("td", "", s.land), el("td", "", `${s.anzahl} Tiere`), el("td", s.ok ? "leise" : "neu", [s.text, s.hinweis].filter(Boolean).join(". ")));
+  $("status").append(r);
+});
+D.nur_link.forEach(l => { const p = el("li"); p.append(verweis(l.url, l.name), ` (${l.land})`); $("links").append(p); });
+["suche", "art", "land", "heim", "nurneu", "alle"].forEach(id => $(id).addEventListener("input", () => { grenze = SEITE; zeige(); }));
+$("mehr").addEventListener("click", () => { grenze += SEITE; zeige(); });
+zeige();
+</script>
+</body>
+</html>

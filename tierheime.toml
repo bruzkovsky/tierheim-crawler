@@ -1,0 +1,243 @@
+# Liste der Tierheime. Normalerweise musst du hier nichts ändern.
+#
+# muster          Regulärer Ausdruck: welche Links führen zu einem einzelnen Tier?
+# folgeseiten     Regulärer Ausdruck für Seite 2, 3, ... der Liste
+# ohne            Regulärer Ausdruck: diese Links ignorieren
+# kontrollseiten  Links, die auch dort vorkommen, gehören zum Menü und zählen nicht
+# aktiv = false   schaltet ein Tierheim ab
+
+[[tierheim]]
+name = "Tierschutz Austria (Vösendorf)"
+land = "Niederösterreich"
+muster = '/tiervermittlung/unsere-tiere/[^/?]+/$'
+[tierheim.listen]
+Hund = "https://www.tierschutz-austria.at/tiervermittlung/unsere-tiere/?animalGroup=Hund&animalFrom=0&animalTo=25"
+Katze = "https://www.tierschutz-austria.at/tiervermittlung/unsere-tiere/?animalGroup=Katze&animalFrom=0&animalTo=25"
+Kleintier = "https://www.tierschutz-austria.at/tiervermittlung/unsere-tiere/?animalGroup=SonstigeTiere&animalFrom=0&animalTo=25"
+
+[[tierheim]]
+name = "TierQuarTier Wien"
+land = "Wien"
+muster = '/(hunde|katzen|kleintier)/[^/]+/$'
+[tierheim.listen]
+Hund = "https://www.tierquartier.at/tq_dog-sitemap.xml"
+Katze = "https://www.tierquartier.at/tq_cat-sitemap.xml"
+Kleintier = "https://www.tierquartier.at/tq_other-sitemap.xml"
+
+[[tierheim]]
+name = "Tierschutzverein St. Pölten"
+land = "Niederösterreich"
+muster = '/rund-ums-tier/unsere-tiere/[^/]+\.htm'
+[tierheim.listen]
+Hund = "https://tsvstp.at/rund-ums-tier/unsere-tiere.htm?f=hund"
+Katze = "https://tsvstp.at/rund-ums-tier/unsere-tiere.htm?f=katze"
+Kleintier = "https://tsvstp.at/rund-ums-tier/unsere-tiere.htm?f=kleintier"
+
+[[tierheim]]
+name = "Tierheim Krems"
+land = "Niederösterreich"
+muster = '^https://www\.tierheim-krems\.at/[^/?]+/$'
+kontrollseiten = ["https://www.tierheim-krems.at/futterspenden/"]
+[tierheim.listen]
+Hund = "https://www.tierheim-krems.at/hunde/"
+Katze = "https://www.tierheim-krems.at/katzen/"
+Kleintier = "https://www.tierheim-krems.at/kleintiere/"
+
+[[tierheim]]
+name = "Tierheim Dechanthof (Mistelbach)"
+land = "Niederösterreich"
+hinweis = "Meist nur Hunde: Katzen werden vor Ort gezeigt, nicht einzeln online."
+muster = '/tiere/[^/]+/$'
+[tierheim.listen]
+Hund = "https://www.tierheim-dechanthof.at/aktuelle-tiere/aktuelle-hunde/"
+Katze = "https://www.tierheim-dechanthof.at/aktuelle-tiere/katzen/"
+Kleintier = "https://www.tierheim-dechanthof.at/aktuelle-tiere/kleintiere/"
+
+[[tierheim]]
+name = "Tierheim Brunn am Gebirge"
+land = "Niederösterreich"
+muster = '^https://www\.tierheim-brunn\.at/[^/?]+/$'
+kontrollseiten = ["https://www.tierheim-brunn.at/vergabe/vergabekriterien/"]
+[tierheim.listen]
+Hund = "https://www.tierheim-brunn.at/vergabe/hunde/"
+Katze = "https://www.tierheim-brunn.at/vergabe/katzen/"
+Kleintier = "https://www.tierheim-brunn.at/vergabe/andere-tiere/"
+
+[[tierheim]]
+name = "Tierschutzverein Wiener Neustadt"
+land = "Niederösterreich"
+muster = '/tier_detail\.php\?id=\d+'
+[tierheim.listen]
+Unbekannt = "https://www.tierschutzverein.or.at/tiere.php"
+
+[[tierheim]]
+name = "Pfotenhilfe Lochen"
+land = "Oberösterreich"
+muster = '/hundevermittlung/[^/]+/$'
+folgeseiten = '/hundevermittlung-uebersicht/page/\d+/$'
+hinweis = "Nur Hunde: Katzen stellt die Pfotenhilfe nicht einzeln online."
+[tierheim.listen]
+Hund = "https://pfotenhilfe.org/hundevermittlung-uebersicht/"
+
+[[tierheim]]
+name = "Arche Noah Graz (Aktiver Tierschutz)"
+land = "Steiermark"
+typ = "petfinder"
+schnittstelle = "https://www.aktivertierschutz.at/wp-json/kwm-petfinder/api/pets/category/vermittelbar/sortby/Aufnahmedatum/sortorder/desc"
+bilder = "https://archenoah.pet-manager.cloud/modules/Tier-Management/"
+[tierheim.listen]
+Hund = "https://www.aktivertierschutz.at/hundevergabe/"
+Katze = "https://www.aktivertierschutz.at/katzenvergabe/"
+
+[[tierheim]]
+name = "Tierheim Salzburg"
+land = "Salzburg"
+muster = '/searches/[^/?]+$'
+[tierheim.listen]
+Hund = "https://tierheim-salzburg.at/searches?search=dog"
+Katze = "https://tierheim-salzburg.at/searches?search=cat"
+Kleintier = "https://tierheim-salzburg.at/searches"
+
+[[tierheim]]
+name = "Tierschutzverein für Tirol"
+land = "Tirol"
+muster = '/project/[^/]+/$'
+[tierheim.listen]
+Hund = "https://www.tierschutzverein-tirol.at/hund-adoptieren/"
+Katze = "https://www.tierschutzverein-tirol.at/katze-adoptieren/"
+Kleintier = "https://www.tierschutzverein-tirol.at/andere-tiere-adoptieren/"
+
+[[tierheim]]
+name = "Osttiroler Tierschutzverein"
+land = "Tirol"
+muster = '^https://www\.osttiroler-tierschutzverein\.org/[^/?]+/$'
+kontrollseiten = ["https://www.osttiroler-tierschutzverein.org/tiere/vermisst/"]
+[tierheim.listen]
+Unbekannt = "https://www.osttiroler-tierschutzverein.org/tiere/vermitteln/"
+
+[[tierheim]]
+name = "TiKo Klagenfurt"
+land = "Kärnten"
+muster = '/tiere/detail\.asp\?id=\d+'
+[tierheim.listen]
+Hund = "https://www.tiko.or.at/de/tiere/index.asp?dat=Hunde-adoptieren"
+Katze = "https://www.tiko.or.at/de/tiere/index.asp?dat=Katzen-adoptieren"
+Kleintier = "https://www.tiko.or.at/de/tiere/index.asp?dat=Kleintiere-adoptieren"
+
+[[tierheim]]
+name = "Kärntner Tierschutzverein Villach"
+land = "Kärnten"
+muster = '/anzeige/[^/]+/$'
+ohne = 'zugelaufen|vermisst|entlaufen|gefunden|zugeflogen|entflogen'
+[tierheim.listen]
+Unbekannt = "https://tierschutzvereinvillach.at/job_listing-sitemap.xml"
+
+# ------------------------------------------------------------
+#  Österreichische Vereine, die Hunde aus Ungarn vermitteln
+# ------------------------------------------------------------
+[[tierheim]]
+name = "Hung(A)ry Dogs"
+land = "Ungarn"
+muster = '/unsere-tiere/(rüden|hündinnen)/[^/]+/$'
+folgeseiten = '/unsere-tiere/[^/]+/seite-\d+/$'
+hinweis = "Einzelne Hunde sind schon in Österreich, siehe Aufenthalt"
+[tierheim.listen]
+Hund = [
+    "https://www.hungarydogs.at/unsere-tiere/rüden/",
+    "https://www.hungarydogs.at/unsere-tiere/hündinnen/",
+    "https://www.hungarydogs.at/unsere-tiere/welpen-und-junghunde/",
+]
+
+[[tierheim]]
+name = "Animal Care Austria: Hunde in Ungarn"
+land = "Ungarn"
+muster = '/tiervermittlung/hunde-in-ungarn/[^/?]+/$'
+nachladen = "https://www.animalcare-hungary.hu/umbraco/surface/animalsurfaceapi/query?rootId=1114&skip={skip}&take=24&language=de&categories=&size=&attributes=&q=&orderBy=&age=&quickfilter="
+[tierheim.listen]
+Hund = "https://www.animalcare-hungary.hu/de/tiervermittlung/hunde-in-ungarn/"
+
+[[tierheim]]
+name = "Animal Care Austria: Hunde in Österreich"
+land = "Österreich (Pflegestelle)"
+muster = '/tiervermittlung/hunde-in-oesterreich/[^/?]+/$'
+[tierheim.listen]
+Hund = "https://www.animalcare-austria.at/de/tiervermittlung/hunde-in-oesterreich/"
+
+[[tierheim]]
+name = "Tierhilfe für Ungarn"
+land = "Ungarn"
+muster = '/(hunde-im-tierheim-karmacs|erikas-hundehilfe-1)/[^/]+/$'
+[tierheim.listen]
+Hund = [
+    "https://www.ungarn-tierhilfe.at/hunde-im-tierheim-karmacs/",
+    "https://www.ungarn-tierhilfe.at/erikas-hundehilfe-1/",
+]
+
+[[tierheim]]
+name = "Tierhilfe für Ungarn: Hunde in Österreich"
+land = "Österreich (Pflegestelle)"
+muster = '/hunde-in-österreich/[^/]+/$'
+[tierheim.listen]
+Hund = "https://www.ungarn-tierhilfe.at/hunde-in-österreich/"
+
+[[tierheim]]
+name = "PfotenZukunft Ungarn"
+land = "Ungarn"
+typ = "einseiter"
+[tierheim.seiten]
+klein = "https://www.pfotenzukunft-ungarn.at/kleine-hunde"
+mittel = "https://www.pfotenzukunft-ungarn.at/mittelgrosse-hunde"
+
+# ------------------------------------------------------------
+#  Musketierchen: Hunde aus Rumänien
+# ------------------------------------------------------------
+[[tierheim]]
+name = "Musketierchen: Hunde in Rumänien"
+land = "Rumänien"
+muster = '/hundeinrumaenien/(?!category/|tag/)[^?]+$'
+folgeseiten = '/hundeinrumaenien\?offset=\d+$'
+hinweis = "Die Hunde gehören den rumänischen Partnervereinen"
+[tierheim.listen]
+Hund = "https://www.musketierchen.com/hundeinrumaenien"
+
+[[tierheim]]
+name = "Musketierchen: Hunde in Österreich"
+land = "Österreich (Pflegestelle)"
+muster = '/hundeinoesterreich/(?!category/|tag/)[^?]+$'
+folgeseiten = '/hundeinoesterreich\?offset=\d+$'
+[tierheim.listen]
+Hund = "https://www.musketierchen.com/hundeinoesterreich"
+
+# ------------------------------------------------------------
+#  Diese Seiten kann der Crawler nicht auslesen. Sie stehen
+#  in der Übersicht als Links zum Selbst-Nachschauen.
+# ------------------------------------------------------------
+[[nur_link]]
+name = "Tierheim Linz"
+land = "Oberösterreich"
+url = "https://www.tierheim-linz.at/vergabetiere/"
+
+[[nur_link]]
+name = "Tierheim Arche Wels"
+land = "Oberösterreich"
+url = "https://www.wels.gv.at/lebensbereiche/leben-in-wels/tiere/tierheim-arche-wels/"
+
+[[nur_link]]
+name = "Tierheim Baden"
+land = "Niederösterreich"
+url = "https://www.tierheimbaden.at/hunde"
+
+[[nur_link]]
+name = "Tierheim Franziskus"
+land = "Steiermark"
+url = "https://www.tierheim-franziskus.at/hunde"
+
+[[nur_link]]
+name = "Landestierschutzverein Steiermark"
+land = "Steiermark"
+url = "https://www.landestierschutzverein.at"
+
+[[nur_link]]
+name = "Tierheim Parndorf"
+land = "Burgenland"
+url = "https://www.tierheim-parndorf.at"

@@ -1,0 +1,74 @@
+# ============================================================
+#  Vorbild: Keksi - 41 cm, 2 Jahre, verschmust, menschenbezogen,
+#  freundlich, offen, kinderlieb, verträglich mit anderen Hunden
+#
+#  Deine Suchkriterien - hier anpassen, speichern, fertig.
+#  Danach "start.cmd" doppelklicken (oder den täglichen Lauf abwarten).
+#  Zeilen mit # am Anfang sind Kommentare.
+# ============================================================
+
+[suche]
+# Erlaubt: "Hund", "Katze", "Kleintier" (Kleintier = alles andere, auch Vögel und Reptilien)
+tierarten = ["Hund"]
+
+# Leer = alles. Sonst z. B. ["Wien", "Niederösterreich", "Ungarn", "Österreich (Pflegestelle)"]
+# "Ungarn" = Hunde, die von österreichischen Vereinen hergebracht werden.
+# Tierschutz Austria (Vösendorf) zählt zu Niederösterreich, liegt aber direkt bei Wien.
+bundeslaender = []
+
+# "egal", "weiblich" oder "männlich"
+geschlecht = "egal"
+
+# Alter in Jahren. 0 bei alter_max = keine Obergrenze
+alter_min = 1
+alter_max = 6
+
+# Nur für Hunde. Leer = egal. Sonst z. B. ["klein", "mittel"]
+#   klein = unter 40 cm bzw. unter 12 kg, groß = ab 56 cm bzw. ab 26 kg
+groessen = []
+
+# Genauer, in cm Schulterhöhe (0 = egal). Ohne cm-Angabe im Text zählt es als "keine Angabe".
+groesse_cm_min = 33
+groesse_cm_max = 42
+
+# true = das Tier muss damit zurechtkommen
+mit_kindern = true
+mit_hunden  = true
+mit_katzen  = false
+
+# Private Vermittlungen anzeigen, die Tierheime mitveröffentlichen?
+privatvermittlung = true
+
+# Viele Tierheime machen nicht zu allem Angaben.
+#   false = Tiere mit fehlenden Angaben trotzdem vorschlagen (mit weniger Punkten)
+#   true  = nur Tiere, bei denen alles eindeutig passt
+nur_eindeutige = false
+
+[stichwoerter]
+# Kommt ein Wort in der Beschreibung vor, steigt die Punktezahl.
+# Wortteile genügen: "verschmust" findet auch "verschmuste".
+# Mit | getrennte Wörter bedeuten dasselbe und zählen nur einmal.
+bonus = [
+    "verschmust|kuschel|schmuse|streicheleinheiten",
+    "menschenbezogen|menschenfreundlich|anhänglich",
+    "freundlich",
+    "aufgeschlossen|offener|offene |offen und",
+    "kinderlieb|liebt kinder|mag kinder",
+    "rauhaar|wuschel|strubbel|zottel|drahthaar",   # Keksis Aussehen
+    "anfängerhund: ja|anfängerhund:ja|anfängerhund,|anfängerhund."
+]
+
+# Kommt eines davon vor, gibt es je 10 Punkte Abzug (Keksi ist offen und unkompliziert).
+malus = [
+    "schüchtern|ängstlich|angsthäschen|angsthund|unsicher |unsicher,|unsicher.|unsichere|skeptisch",
+    "beißvorfall|gebissen|maulkorb",
+    "ressourcen|futterneid|verteidigt",
+    "erfahrung in der Hundehaltung"
+]
+
+# Tiere mit diesen Wörtern werden aussortiert, z. B. ["Listenhund", "Freigänger"]
+ausschluss = []
+
+[anzeige]
+# So viele Tage gilt ein Tier in der Übersicht als "neu"
+neu_tage = 3
