@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 5 * * *"   # täglich, Uhrzeit in UTC
+    - cron: "00 6 * * *"   # täglich, Uhrzeit in UTC
   workflow_dispatch:        # manueller Start
 
 permissions:
@@ -23,8 +23,14 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.13"
+          python-version: "3.15"
+      - run: gh release download tiere -p tiere.json -D _daten --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: python crawler.py   # schreibt nach _site/index.html
+      - run: gh release upload tiere _daten/tiere.json --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
