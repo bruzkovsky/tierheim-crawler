@@ -25,7 +25,10 @@ alter_max = 6
 
 # Nur für Hunde. Leer = egal. Sonst z. B. ["klein", "mittel"]
 #   klein = unter 40 cm bzw. unter 12 kg, groß = ab 56 cm bzw. ab 26 kg
-groessen = []
+groessen = [
+    "klein",
+    "mittel"
+]
 
 # Genauer, in cm Schulterhöhe (0 = egal). Ohne cm-Angabe im Text zählt es als "keine Angabe".
 groesse_cm_min = 33
@@ -55,7 +58,8 @@ bonus = [
     "aufgeschlossen|offener|offene |offen und",
     "kinderlieb|liebt kinder|mag kinder",
     "rauhaar|wuschel|strubbel|zottel|drahthaar",   # Keksis Aussehen
-    "anfängerhund: ja|anfängerhund:ja|anfängerhund,|anfängerhund."
+    "anfängerhund: ja|anfängerhund:ja|anfängerhund,|anfängerhund.",
+    "größe: klein|größe:klein"
 ]
 
 # Kommt eines davon vor, gibt es je 10 Punkte Abzug (Keksi ist offen und unkompliziert).

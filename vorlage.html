@@ -55,6 +55,7 @@ a { color:var(--akzent); }
     <select id="art" aria-label="Tierart"><option value="">Alle Tierarten</option></select>
     <select id="land" aria-label="Bundesland"><option value="">Alle Bundesländer</option></select>
     <select id="heim" aria-label="Tierheim"><option value="">Alle Tierheime</option></select>
+    <select id="sortierung" aria-label="Sortierung"><option value="keksi">Keksi-Ähnlichkeit</option><option value="punkte">Kriterien</option></select>
     <label><input type="checkbox" id="nurneu"> Nur neue</label>
     <label><input type="checkbox" id="alle"> Auch unpassende zeigen</label>
   </div>
@@ -92,6 +93,7 @@ function karte(t) {
   c.append(kopf);
   const marken = [t.neu && "Neu", t.reserviert && "Reserviert / in Vermittlung", t.privat && "Privatvermittlung"].filter(Boolean);
   if (marken.length) c.append(el("div", t.neu ? "neu" : "leise", marken.join(" · ")));
+  if (t.keksi != null) c.append(el("div", "punkte", `Foto: Keksi ${t.keksi}/10 · zottelig ${t.zottelig}/3 · liebes Gesicht ${t.liebes_gesicht}/3`));
   c.append(el("div", "fakten", [t.art, t.rasse, t.geschlecht, alter(t.alter), t.cm ? `${t.cm} cm` : t.cm_ca[0] ? `ca. ${t.cm_ca[0]} cm` : t.groesse].filter(Boolean).join(", ")));
   const v = [["Kinder", t.kinder], ["Hunde", t.hunde], ["Katzen", t.katzen]].filter(x => x[1]).map(x => `${x[0]}: ${x[1]}`);
   if (v.length) c.append(el("div", "fakten", v.join(" · ")));
@@ -112,6 +114,8 @@ function zeige() {
     && (!$("art").value || t.art === $("art").value) && (!$("land").value || t.land === $("land").value)
     && (!$("heim").value || t.heim === $("heim").value)
     && (!wort || `${t.name} ${t.rasse} ${t.kurz} ${t.heim}`.toLowerCase().includes(wort)));
+  // Tiere ohne Bewertung bleiben sichtbar und stehen hinten; die Reihenfolge nach Kriterien bleibt bei Gleichstand
+  if ($("sortierung").value === "keksi") treffer.sort((a, b) => b.passt - a.passt || (b.keksi ?? -1) - (a.keksi ?? -1));
   $("anzahl").textContent = `${treffer.length} ${treffer.length === 1 ? "Tier" : "Tiere"}, beste Treffer zuerst`;
   $("liste").replaceChildren(...(treffer.length ? treffer.slice(0, grenze).map(karte)
     : [el("p", "leer", "Kein Tier passt zu dieser Auswahl. Filter lockern oder kriterien.toml anpassen.")]));
@@ -131,7 +135,7 @@ D.status.forEach(s => {
   $("status").append(r);
 });
 D.nur_link.forEach(l => { const p = el("li"); p.append(verweis(l.url, l.name), ` (${l.land})`); $("links").append(p); });
-["suche", "art", "land", "heim", "nurneu", "alle"].forEach(id => $(id).addEventListener("input", () => { grenze = SEITE; zeige(); }));
+["suche", "art", "land", "heim", "nurneu", "alle", "sortierung"].forEach(id => $(id).addEventListener("input", () => { grenze = SEITE; zeige(); }));
 $("mehr").addEventListener("click", () => { grenze += SEITE; zeige(); });
 zeige();
 </script>

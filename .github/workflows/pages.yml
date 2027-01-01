@@ -28,6 +28,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - run: python crawler.py   # schreibt nach _site/index.html
+        env:
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
       - run: gh release upload tiere _daten/tiere.json --clobber
         env:
           GH_TOKEN: ${{ github.token }}

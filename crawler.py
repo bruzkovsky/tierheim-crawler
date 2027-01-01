@@ -22,6 +22,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from bilder import bewerte_fotos
 from auswertung import bewerte, erkenne, ist_suchmeldung, paare_beschriftungen, text_zeilen, bild_kandidaten, links
 
 ORDNER = Path(__file__).resolve().parent
@@ -274,6 +275,14 @@ def startseite(heim):
     return "https://" + urllib.parse.urlsplit(url).netloc if url.endswith(".xml") else url
 
 
+def hundefotos(daten, heime, heute):
+    for heim in heime:
+        for _, t in ohne_seitengeruest(daten["tiere"].get(heim["name"], {})):
+            tier = erkenne(t, heute)
+            if tier and tier["art"] == "Hund" and tier["bild"]:
+                yield tier["bild"]
+
+
 def erzeuge_uebersicht(daten, heime, nur_links, kriterien, heute):
     tage = kriterien.get("anzeige", {}).get("neu_tage", 3)
     ausgabe = []
@@ -286,6 +295,9 @@ def erzeuge_uebersicht(daten, heime, nur_links, kriterien, heute):
             tier["neu"] = not t.get("basis") and (heute - dt.date.fromisoformat(t["erstmals"])).days < tage
             tier["punkte"], tier["gruende"], tier["passt"] = bewerte(tier, kriterien)
             tier.pop("volltext")
+            foto = daten.get("bilder", {}).get(tier["bild"], {})
+            if tier["art"] == "Hund" and foto.get("erkennbar"):
+                tier |= {k: foto[k] for k in ("keksi", "zottelig", "liebes_gesicht")}
             ausgabe.append(tier)
     ausgabe.sort(key=lambda t: (not t["passt"], -t["punkte"], not t["neu"], t["name"].lower()))
     paket = {"stand": daten["stand"], "tiere": ausgabe,
@@ -332,6 +344,8 @@ def main():
             daten["tiere"][name], text, ok = lauf.result()
             daten["status"][name] = {"text": text, "ok": ok}
         daten["stand"] = dt.datetime.now().strftime("%d.%m.%Y %H:%M")
+        schreibe(DATEN, json.dumps(daten, ensure_ascii=False))   # Crawl sichern, dann erst die Fotos
+        bewerte_fotos(daten.setdefault("bilder", {}), hundefotos(daten, heime, heute), Abrufer(), KENNUNG, melde)
         schreibe(DATEN, json.dumps(daten, ensure_ascii=False))
 
     tiere = erzeuge_uebersicht(daten, heime, quellen.get("nur_link", []), kriterien, heute)
