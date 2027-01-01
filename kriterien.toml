@@ -31,7 +31,7 @@ groessen = [
 ]
 
 # Genauer, in cm Schulterhöhe (0 = egal). Ohne cm-Angabe im Text zählt es als "keine Angabe".
-groesse_cm_min = 33
+groesse_cm_min = 0
 groesse_cm_max = 42
 
 # true = das Tier muss damit zurechtkommen
