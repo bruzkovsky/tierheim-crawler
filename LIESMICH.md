@@ -10,6 +10,17 @@ Durchsucht 14 österreichische Tierheime und vier österreichische Vereine, die 
 
 Der Ordner darf nicht verschoben werden, sonst findet die Windows-Aufgabe ihn nicht mehr.
 
+## Claude-Fotobewertung in GitHub Actions
+
+Für die Anmeldung über Workload Identity Federation unter **Settings → Secrets and variables → Actions → Variables**
+die Variablen `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID` und
+`ANTHROPIC_SERVICE_ACCOUNT_ID` anlegen. `ANTHROPIC_WORKSPACE_ID` ist optional.
+Die Action hat bereits die nötige `id-token: write`-Berechtigung.
+
+Alternativ kann unter **Secrets** ein `ANTHROPIC_API_KEY` angelegt werden. Wenn beides gesetzt ist,
+wird der API-Key verwendet. Ohne vollständige Anmeldedaten bleiben neue Fotos unbewertet; im Action-Log
+erscheint dann „keine Anmeldung bei Claude“.
+
 Täglichen Lauf entfernen (PowerShell):
 
 ```powershell
