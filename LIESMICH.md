@@ -21,6 +21,15 @@ Alternativ kann unter **Secrets** ein `ANTHROPIC_API_KEY` angelegt werden. Wenn 
 wird der API-Key verwendet. Ohne vollständige Anmeldedaten bleiben neue Fotos unbewertet; im Action-Log
 erscheint dann „keine Anmeldung bei Claude“.
 
+Die Fotobewertung erfolgt zweistufig: Zuerst wird jedes Foto wie bisher bewertet.
+Nur bei einem ersten Keksi-Wert ab 7 folgt eine zweite Bewertung mit Snoopy, Ida und
+Zottel (Musketierchen) als 9er-, Bärli als 8er- und Lángos als 6er-Referenz.
+Nur diese zweite Abfrage lädt und sendet die Referenzfotos; dadurch bleibt der
+zusätzliche API-Verbrauch auf die zunächst hoch bewerteten Fotos begrenzt.
+Beim Umstieg werden vorhandene Erstbewertungen übernommen: Werte unter 7 bleiben
+unverändert, Werte ab 7 erhalten nur die Kalibrierungsabfrage. Neue oder nicht
+wiederverwendbare Bewertungen durchlaufen beide Stufen wie beschrieben.
+
 Täglichen Lauf entfernen (PowerShell):
 
 ```powershell
